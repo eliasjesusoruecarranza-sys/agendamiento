@@ -1,0 +1,47 @@
+:root {
+    --primary: #4a90e2;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --dark: #2c3e50;
+    --bg: #f8f9fa;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 10px; }
+.container { max-width: 800px; margin: auto; }
+.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+textarea { height: 80px; resize: none; }
+
+.btn-primary { background: var(--primary); color: white; width: 100%; border: none; padding: 12px; cursor: pointer; }
+.btn-filter { background: var(--dark); color: white; border: none; padding: 10px 20px; cursor: pointer; }
+.btn-clear { background: #95a5a6; color: white; border: none; padding: 10px; cursor: pointer; }
+.hidden { display: none; }
+
+/* Estilo de Evento Individual */
+.evento-item { 
+    background: white; 
+    border-left: 5px solid var(--primary); 
+    padding: 15px; 
+    margin-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+.evento-info h4 { margin: 0; color: var(--dark); }
+.evento-info small { color: #666; font-weight: bold; }
+.actions { display: flex; gap: 5px; }
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .evento-item { border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid; }
+    .actions { display: none; }
+}
+
+@media (max-width: 600px) {
+    .input-row { grid-template-columns: 1fr; }
+    .evento-item { flex-direction: column; align-items: flex-start; }
+    .actions { margin-top: 10px; width: 100%; }
+}

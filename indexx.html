@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Eventos Inteligente</title>
+    <link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="no-print">
+        <h1>📅 Agenda Pro</h1>
+        <form id="form-evento" class="card">
+            <input type="hidden" id="editIndex" value="-1">
+            <div class="input-row">
+                <input type="text" id="titulo" placeholder="Título del evento" required>
+                <input type="date" id="fecha" required>
+            </div>
+            <textarea id="descripcion" placeholder="Descripción del evento..." required></textarea>
+            <button type="submit" id="btn-guardar" class="btn-primary">Guardar Evento</button>
+            <button type="button" id="btn-cancelar" class="btn-clear hidden" onclick="limpiarFormulario()">Cancelar Edición</button>
+        </form>
+    </header>
+
+    <section class="filters no-print card">
+        <h3>🔍 Filtrar por Rango</h3>
+        <div class="input-row">
+            <div><label>Desde:</label><input type="date" id="filtroDesde"></div>
+            <div><label>Hasta:</label><input type="date" id="filtroHasta"></div>
+        </div>
+        <div class="btn-group">
+            <button onclick="aplicarFiltros()" class="btn-filter">Aplicar Filtro</button>
+            <button onclick="limpiarFiltros()" class="btn-clear">Limpiar</button>
+        </div>
+    </section>
+
+    <main id="seccion-agenda">
+        <div class="header-pdf">
+            <h2>Lista de Eventos Agendados</h2>
+            <button class="btn-print no-print" onclick="window.print()">🖨️ Exportar PDF</button>
+        </div>
+        <div id="contenedor-eventos">
+            </div>
+    </main>
+</div>
+
+<script src="agenda.js"></script>
+</body>
+</html>
